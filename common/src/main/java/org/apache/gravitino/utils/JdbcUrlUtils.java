@@ -76,6 +76,13 @@ public class JdbcUrlUtils {
     String lowerUrl = url.toLowerCase();
     String decodedUrl = recursiveDecode(lowerUrl);
 
+    if (decodedUrl.startsWith("jdbc:h2")) {
+      throw new GravitinoRuntimeException("H2 JDBC URL is not allowed in catalog configuration");
+    }
+    if (driver.toLowerCase().startsWith("org.h2.")) {
+      throw new GravitinoRuntimeException("H2 JDBC driver is not allowed in catalog configuration");
+    }
+
     if (decodedUrl.startsWith("jdbc:mysql")) {
       checkUnsafeParameters(decodedUrl, all, UNSAFE_MYSQL_PARAMETERS, "MySQL");
     } else if (decodedUrl.startsWith("jdbc:mariadb")) {

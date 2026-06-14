@@ -124,6 +124,8 @@ public class IcebergCatalogUtil {
     HdfsConfiguration hdfsConfiguration = new HdfsConfiguration();
     properties.forEach(hdfsConfiguration::set);
     jdbcCatalog.setConf(hdfsConfiguration);
+    org.apache.gravitino.utils.JdbcUrlUtils.validateJdbcConfig(
+        driverClassName, icebergConfig.get(IcebergConfig.CATALOG_URI), properties);
     try {
       jdbcCatalog.initialize(icebergCatalogName, properties);
     } catch (UncheckedSQLException e) {

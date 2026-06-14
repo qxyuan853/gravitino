@@ -139,6 +139,8 @@ public class CatalogUtils {
 
     if (PaimonCatalogBackend.JDBC.name().equalsIgnoreCase(metastore)) {
       String driverClassName = paimonConfig.getJdbcDriver();
+      org.apache.gravitino.utils.JdbcUrlUtils.validateJdbcConfig(
+          driverClassName, paimonConfig.get(CATALOG_URI), new java.util.HashMap<>());
       try {
         // Load the jdbc driver
         Class.forName(driverClassName);
